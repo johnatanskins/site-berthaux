@@ -196,6 +196,24 @@ p{margin:0}
 .footer .legal a:hover{color:#fff}
 .footer .legal button{background:none;border:0;color:#cfd6ea;font:inherit;cursor:pointer;text-decoration:underline;padding:0}
 
+/* ------- En-tête : le menu compte deux entrées de plus (Urgence, Rénovation).
+   On empêche la marque et les entrées de se couper en deux, et on resserre
+   l'espacement sur les écrans moyens pour que tout tienne sur une ligne. ------- */
+.brand .name{white-space:nowrap}
+.brand .tag{white-space:nowrap}
+.nav a{white-space:nowrap}
+@media (max-width:1240px){
+  .header .row{gap:14px}
+  .nav{gap:2px}
+  .nav a{padding:9px 10px;font-size:13.5px}
+  .header .cta{margin-left:4px;padding:11px 14px;font-size:14px}
+}
+@media (max-width:1060px){
+  .nav a{padding:8px 7px;font-size:13px}
+  .brand .tag{font-size:9.5px;letter-spacing:.1em}
+  .header .cta{padding:10px 12px;font-size:13.5px}
+}
+
 /* ------- Responsive ------- */
 @media (max-width:900px){
   .nav{display:none}
