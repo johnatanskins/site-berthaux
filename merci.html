@@ -1,6 +1,33 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<!-- ===== Consentement RGPD — mode Consentement de Google (Consent Mode v2) =====
+     CE BLOC DOIT RESTER AVANT GOOGLE TAG MANAGER. Sinon GTM démarre sans
+     connaître le choix du visiteur, et les balises publicitaires peuvent partir
+     avant son accord. Tout est refusé par défaut ; si le visiteur a déjà
+     répondu, son choix mémorisé est repris immédiatement.
+     Le bandeau lui-même (affichage + boutons) est dans /assets/cookies.js. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+(function(){
+  var c = null;
+  try { c = JSON.parse(localStorage.getItem('berthaux_consent') || 'null'); } catch(e){}
+  var pub = (c && c.marketing) ? 'granted' : 'denied';
+  var mes = (c && c.analytics) ? 'granted' : 'denied';
+  gtag('consent', 'default', {
+    'ad_storage':         pub,
+    'ad_user_data':       pub,
+    'ad_personalization': pub,
+    'analytics_storage':  mes,
+    'functionality_storage': 'granted',
+    'security_storage':      'granted',
+    'wait_for_update': 500
+  });
+})();
+gtag('js', new Date());
+</script>
+
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -24,16 +51,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/site.css" />
 
-<!-- ===== TRACKING CONVERSIONS ===== -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXX"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){ dataLayer.push(arguments); }
-gtag('js', new Date());
-gtag('config', 'AW-XXXXXXX');
-gtag('event', 'conversion', { 'send_to': 'AW-XXXXXXX/THANKYOU_LABEL', 'value': 50.0, 'currency': 'EUR' });
-gtag('event', 'generate_lead', { 'value': 50.0, 'currency': 'EUR' });
-</script>
+<!-- Pas de code de conversion en direct ici : tout le suivi passe par Google Tag
+     Manager (GTM-TT89NBWT, chargé en haut de page). L'ancien bloc gtag utilisait
+     un identifiant d'exemple : il ne mesurait rien et son événement
+     generate_lead faisait doublon avec celui du formulaire. Supprimé. -->
 
 <style>
 .merci-wrap{max-width:780px;margin:0 auto;padding:64px 24px 80px}
@@ -163,7 +184,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="grid">
       <div>
         <div class="brand-foot">
-          <img src="photos/logo-berthaux.png" alt="Berthaux Compagnon" decoding="async" />
+          <img src="photos/logo-berthaux.png" alt="Berthaux Compagnon" width="56" height="56" loading="lazy" decoding="async" />
           <span class="name">Berthaux Compagnon</span>
         </div>
         <p class="blurb">Artisans couvreurs de père en fils. Couverture, charpente, zinguerie sur l'Essonne, le 92 et le 94. Décennale, RC Pro, 4,9 / 5 sur 80 avis Google.</p>
@@ -205,14 +226,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script>
+// Clic téléphone : signal envoyé à GTM, sans code de conversion en direct.
 document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
   a.addEventListener('click', function(){
-    if (typeof gtag === 'function') {
-      gtag('event', 'conversion', { 'send_to': 'AW-XXXXXXX/PHONE_LABEL' });
-    }
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'phone_call',
+      phone_number: a.getAttribute('href').replace('tel:', ''),
+      value: 1.0,
+      currency: 'EUR'
+    });
   });
 });
 </script>
 
+<!-- Bandeau cookies, partagé par toutes les pages du site -->
+<script src="/assets/cookies.js" defer></script>
 </body>
 </html>

@@ -39,6 +39,9 @@
 
     var formLoadedAt = Date.now();
     var userInteracted = false;
+    // Verrou : une fois la demande partie, plus aucun second envoi n'est possible.
+    // Évite les doublons d'email ET les doublons d'événement generate_lead.
+    var demandeDejaEnvoyee = false;
     form.addEventListener('focusin', function () { userInteracted = true; }, { once: true });
 
     function setErr(el, msg) {
@@ -71,6 +74,7 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (demandeDejaEnvoyee) return;   // verrou anti-doublon
       var ok = true;
       var firstBad = null;
 
@@ -126,11 +130,11 @@
             });
           }
 
-          // === Suivi de conversion — identique à la page d'accueil ===
-          if (typeof gtag === 'function') {
-            gtag('event', 'conversion', { 'send_to': 'AW-10926039903/FORM_LABEL' });
-            gtag('event', 'generate_lead', { 'value': 1.0, 'currency': 'EUR' });
-          }
+          // === Suivi de conversion : UNIQUEMENT via Google Tag Manager ===
+          // Aucun code de conversion Google Ads en direct : c'est le conteneur
+          // GTM-TT89NBWT qui déclenche la conversion sur cet événement.
+          // Un seul push, et seulement ici, après un envoi réellement réussi.
+          demandeDejaEnvoyee = true;
           if (typeof fbq === 'function') { fbq('track', 'Lead'); }
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({
@@ -147,14 +151,17 @@
     });
   }
 
-  /* ---------- 3. Suivi des clics téléphone ---------- */
+  /* ---------- 3. Clic téléphone : signal envoyé à GTM ---------- */
   document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
     a.addEventListener('click', function () {
-      if (typeof gtag === 'function') {
-        gtag('event', 'conversion', { 'send_to': 'AW-10926039903/PHONE_LABEL' });
-        gtag('event', 'phone_call', { 'value': 1.0, 'currency': 'EUR' });
-      }
       if (typeof fbq === 'function') { fbq('track', 'Contact'); }
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'phone_call',
+        phone_number: a.getAttribute('href').replace('tel:', ''),
+        value: 1.0,
+        currency: 'EUR'
+      });
     });
   });
 })();

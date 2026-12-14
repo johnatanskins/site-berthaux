@@ -226,3 +226,161 @@ p{margin:0}
   .article{padding:40px 20px 60px}
   .article .card{padding:22px 20px}
 }
+
+/* =============================================================
+   BANDEAU COOKIES — styles repris à l'identique de la page
+   d'accueil. Le balisage et le comportement sont dans
+   assets/cookies.js, partagés par toutes les pages du site.
+   Aspect : bannière fine en bas de page, pas de pop-up.
+   ============================================================= */
+/* ======= CONSENT MODAL (RGPD / CNIL) ======= */
+/* Cookie bar — bannière fine en bas (au lieu d'un interstitiel plein écran) */
+.consent-backdrop{
+  position:fixed;left:0;right:0;bottom:0;top:auto;z-index:1000;
+  background:#fff;
+  border-top:1px solid var(--line);
+  box-shadow:0 -12px 32px -14px rgba(10,31,71,.30);
+  display:none;
+  padding:0;
+  animation:cFade .25s ease both;
+}
+.consent-backdrop.show{display:block}
+@keyframes cFade{from{opacity:0}to{opacity:1}}
+@keyframes cSlide{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.consent-card{
+  background:#fff;color:var(--ink);
+  border-radius:0;
+  width:100%;max-width:1240px;margin:0 auto;
+  box-shadow:none;border:0;overflow:visible;
+  display:flex;flex-wrap:wrap;align-items:center;
+  gap:6px 24px;
+  padding:12px 24px calc(12px + env(safe-area-inset-bottom));
+  animation:cSlide .3s ease both;
+}
+.consent-card .head{
+  display:flex;align-items:center;gap:14px;
+  padding:22px 26px 16px;
+  border-bottom:1px solid var(--line);
+}
+.consent-card .head .ico{
+  width:42px;height:42px;border-radius:12px;
+  background:linear-gradient(135deg,var(--navy),#1a3d8a);
+  color:var(--gold);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.consent-card .head .ico svg{width:22px;height:22px}
+.consent-card .head h2{
+  font-size:19px;color:var(--navy);margin:0;letter-spacing:-.015em;
+}
+.consent-card .head .lbl{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+  margin-bottom:2px;
+}
+.consent-card .body{padding:18px 26px 0}
+.consent-card .body p{
+  font-size:14.5px;line-height:1.6;color:var(--ink-2);margin-bottom:14px;
+}
+.consent-card .body p a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.consent-card .body p a:hover{color:var(--red)}
+.consent-cats{
+  display:none;flex-direction:column;gap:10px;
+  margin-bottom:16px;
+}
+.consent-cats.show{display:flex}
+.consent-cat{
+  border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  display:grid;grid-template-columns:1fr auto;gap:6px 14px;
+  align-items:center;
+}
+.consent-cat .name{font-weight:700;color:var(--navy);font-size:14.5px}
+.consent-cat .desc{font-size:13px;color:var(--ink-2);grid-column:1/-1;line-height:1.5}
+.consent-cat .req{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase;
+}
+/* iOS-style toggle */
+.tgl{
+  width:44px;height:26px;border-radius:999px;
+  background:var(--line-2);position:relative;cursor:pointer;
+  transition:background .2s ease;flex-shrink:0;
+  border:0;padding:0;
+}
+.tgl::after{
+  content:"";position:absolute;left:3px;top:3px;
+  width:20px;height:20px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.2);
+  transition:left .2s ease;
+}
+.tgl[aria-pressed="true"]{background:var(--navy)}
+.tgl[aria-pressed="true"]::after{left:21px}
+.tgl[aria-disabled="true"]{background:#16a34a;cursor:not-allowed;opacity:.85}
+.tgl[aria-disabled="true"]::after{left:21px}
+.consent-card .actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  padding:18px 26px 22px;
+  border-top:1px solid var(--line);
+  background:#fafbff;
+}
+.consent-card .actions .btn{
+  width:100%;justify-content:center;padding:14px 16px;font-size:14.5px;border-radius:11px;
+}
+.consent-card .actions .row-2{
+  grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
+}
+.consent-card .actions .link{
+  background:none;color:var(--ink-2);font-size:13px;font-weight:600;
+  text-decoration:underline;text-underline-offset:3px;padding:6px 10px;border:0;cursor:pointer;
+}
+.consent-card .actions .link:hover{color:var(--navy)}
+.consent-card .foot-links{
+  font-size:12px;color:var(--ink-3);text-align:center;
+  padding:0 26px 14px;
+  font-family:'JetBrains Mono',monospace;letter-spacing:.04em;
+}
+.consent-card .foot-links a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.consent-card .foot-links a:hover{color:var(--navy)}
+
+/* --- Cookie bar layout overrides --- */
+.consent-card .head{padding:0;border:0;gap:0;flex:0 0 auto}
+.consent-card .head .ico{display:none}
+.consent-card .head .lbl{display:none}
+.consent-card .head h2{font-size:14.5px;font-weight:800}
+.consent-card .body{padding:0;flex:1 1 420px;min-width:240px}
+.consent-card .body p{font-size:13px;line-height:1.5;margin:0}
+.consent-card .body p#consentDesc{margin:0}
+.consent-card .consent-cats{margin:12px 0 0;flex-basis:100%}
+.consent-card .consent-cats.show{display:flex}
+.consent-card .actions{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  padding:0;border:0;background:none;
+  flex:0 0 auto;
+}
+.consent-card .actions .btn{width:auto;padding:11px 18px;font-size:13.5px;border-radius:10px}
+.consent-card .actions .row-2{grid-column:auto;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start}
+.consent-card .foot-links{display:none}
+@media (max-width:720px){
+  .consent-card{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .consent-card .actions{width:100%}
+  .consent-card .actions .btn{flex:1 1 auto}
+}
+
+/* Reopen FAB (cookies preferences) */
+.consent-reopen{
+  position:fixed;left:16px;bottom:16px;z-index:80;
+  width:42px;height:42px;border-radius:50%;
+  background:#fff;border:1px solid var(--line);
+  display:none;align-items:center;justify-content:center;
+  color:var(--navy);cursor:pointer;
+  box-shadow:var(--shadow-md);
+  transition:transform .15s ease;
+}
+.consent-reopen:hover{transform:scale(1.08)}
+.consent-reopen svg{width:20px;height:20px}
+.consent-reopen.ready{display:inline-flex}
+
+@media (max-width:560px){
+  .consent-backdrop{padding:0;align-items:flex-end}
+  .consent-card{border-radius:20px 20px 0 0;max-width:100%}
+  .consent-card .actions{grid-template-columns:1fr}
+}

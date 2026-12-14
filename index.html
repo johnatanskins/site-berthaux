@@ -1,6 +1,33 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<!-- ===== Consentement RGPD — mode Consentement de Google (Consent Mode v2) =====
+     CE BLOC DOIT RESTER AVANT GOOGLE TAG MANAGER. Sinon GTM démarre sans
+     connaître le choix du visiteur, et les balises publicitaires peuvent partir
+     avant son accord. Tout est refusé par défaut ; si le visiteur a déjà
+     répondu, son choix mémorisé est repris immédiatement.
+     Le bandeau lui-même (affichage + boutons) est dans /assets/cookies.js. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+(function(){
+  var c = null;
+  try { c = JSON.parse(localStorage.getItem('berthaux_consent') || 'null'); } catch(e){}
+  var pub = (c && c.marketing) ? 'granted' : 'denied';
+  var mes = (c && c.analytics) ? 'granted' : 'denied';
+  gtag('consent', 'default', {
+    'ad_storage':         pub,
+    'ad_user_data':       pub,
+    'ad_personalization': pub,
+    'analytics_storage':  mes,
+    'functionality_storage': 'granted',
+    'security_storage':      'granted',
+    'wait_for_update': 500
+  });
+})();
+gtag('js', new Date());
+</script>
+
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -151,27 +178,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
   ]
 }
-</script>
-
-<!-- ===== Google Ads + GA4 + Meta Pixel (chargés UNIQUEMENT après consentement RGPD) =====
-     Voir bloc <script id="consent-loader"> en bas de page : il charge gtag.js
-     seulement si l'utilisateur a accepté les cookies "mesure" ou "marketing".
-     stub gtag() défini ici pour que les appels (form, tel) ne plantent jamais — ils
-     sont mis en file et envoyés uniquement après consentement. ================= -->
-<script>
-  // Consent Mode v2 — par défaut TOUT REFUSÉ tant que l'utilisateur n'a pas choisi
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function(){ dataLayer.push(arguments); };
-  gtag('consent', 'default', {
-    'ad_storage': 'denied',
-    'ad_user_data': 'denied',
-    'ad_personalization': 'denied',
-    'analytics_storage': 'denied',
-    'functionality_storage': 'granted',
-    'security_storage': 'granted',
-    'wait_for_update': 500
-  });
-  gtag('js', new Date());
 </script>
 
 <style>
@@ -950,64 +956,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 
-<!-- ======= CONSENT MODAL — RGPD / CNIL ======= -->
-<div class="consent-backdrop" id="consentModal" role="dialog" aria-modal="true" aria-labelledby="consentTitle" aria-describedby="consentDesc">
-  <div class="consent-card">
-    <div class="head">
-      <div class="ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5z"/><circle cx="8.5" cy="11" r="1"/><circle cx="16" cy="13.5" r="1"/><circle cx="11.5" cy="16.5" r="1"/>
-        </svg>
-      </div>
-      <div>
-        <div class="lbl">Confidentialité · RGPD</div>
-        <h2 id="consentTitle">Avant de continuer — votre vie privée</h2>
-      </div>
-    </div>
-    <div class="body">
-      <p id="consentDesc">
-        Nous utilisons des cookies <b>nécessaires</b> et, avec votre accord, de <b>mesure d'audience</b> et de <b>publicité</b> (Google&nbsp;Ads, Meta). En savoir plus : <a href="politique-confidentialite.html">politique de confidentialité</a>.
-      </p>
-
-      <div class="consent-cats" id="consentCats">
-        <div class="consent-cat">
-          <span class="name">Strictement nécessaires</span>
-          <button class="tgl" type="button" aria-pressed="true" aria-disabled="true" aria-label="Cookies nécessaires (toujours actifs)"></button>
-          <span class="desc">Indispensables au fonctionnement du site (sécurité, formulaire de contact, préférences). Pas de désactivation possible.</span>
-        </div>
-        <div class="consent-cat">
-          <span class="name">Mesure d'audience</span>
-          <button class="tgl" type="button" aria-pressed="false" data-cat="analytics" aria-label="Activer la mesure d'audience"></button>
-          <span class="desc">Statistiques anonymisées de visite (Google Analytics) pour comprendre quelles pages sont utiles et corriger les bugs.</span>
-        </div>
-        <div class="consent-cat">
-          <span class="name">Publicité &amp; marketing</span>
-          <button class="tgl" type="button" aria-pressed="false" data-cat="marketing" aria-label="Activer la publicité"></button>
-          <span class="desc">Mesure de conversion Google Ads et Meta Pixel — pour ne pas vous montrer la même pub plusieurs fois et évaluer l'efficacité de nos campagnes.</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="actions">
-      <button type="button" class="btn btn-ghost" id="cBtnReject">Tout refuser</button>
-      <button type="button" class="btn btn-red" id="cBtnAccept">Tout accepter</button>
-      <div class="row-2">
-        <button type="button" class="link" id="cBtnCustomize">Personnaliser mes choix</button>
-        <button type="button" class="link" id="cBtnSave" style="display:none;color:var(--navy);font-weight:700">Enregistrer mes préférences</button>
-      </div>
-    </div>
-    <div class="foot-links">
-      Responsable : Berthaux Compagnon · <a href="politique-confidentialite.html">Politique de confidentialité</a> · <a href="mentions-legales.html">Mentions légales</a>
-    </div>
-  </div>
-</div>
-
-<!-- Bouton flottant pour rouvrir les préférences cookies -->
-<button type="button" class="consent-reopen" id="consentReopen" aria-label="Gérer mes préférences cookies" title="Gérer mes cookies">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5z"/><circle cx="8.5" cy="11" r="1"/><circle cx="16" cy="13.5" r="1"/><circle cx="11.5" cy="16.5" r="1"/>
-  </svg>
-</button>
+<!-- Le bandeau cookies est ecrit par /assets/cookies.js, partage par toutes les pages. -->
 
 <!-- ======= TOPBAR ======= -->
 <div class="topbar">
@@ -1744,6 +1693,9 @@ if (form){
   // On y ajoute deux contrôles côté client : délai minimal + preuve d'interaction.
   var formLoadedAt = Date.now();
   var userInteracted = false;
+  // Verrou : une fois la demande partie, plus aucun second envoi n'est possible.
+  // Évite les doublons d'email ET les doublons d'événement generate_lead.
+  var demandeDejaEnvoyee = false;
   form.addEventListener('focusin', function(){ userInteracted = true; }, { once:true });
 
   // ===== Messages d'erreur inline par champ (UX) =====
@@ -1777,6 +1729,7 @@ if (form){
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    if (demandeDejaEnvoyee) return;   // verrou anti-doublon
     var ok = true;
     var firstBad = null;
     form.querySelectorAll('[required]').forEach(function(el){
@@ -1827,13 +1780,12 @@ if (form){
       document.getElementById('formSuccess').classList.add('show');
       window.scrollTo({ top: document.getElementById('formSuccess').getBoundingClientRect().top + window.scrollY - 120, behavior:'smooth' });
 
-      // === Tracking conversion (Google Ads + GA4 + Meta Pixel) ===
-      if (typeof gtag === 'function') {
-        gtag('event', 'conversion', { 'send_to': 'AW-10926039903/FORM_LABEL' });
-        gtag('event', 'generate_lead', { 'value': 1.0, 'currency': 'EUR' });
-      }
+      // === Suivi de conversion : UNIQUEMENT via Google Tag Manager ===
+      // Aucun code de conversion Google Ads en direct dans cette page : c'est le
+      // conteneur GTM-TT89NBWT qui déclenche la conversion sur cet événement.
+      // Un seul push, et seulement ici, après un envoi réellement réussi.
+      demandeDejaEnvoyee = true;
       if (typeof fbq === 'function') { fbq('track', 'Lead'); }
-      // === Tracking GTM (dataLayer) — événement standard pour Google Ads via GTM ===
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: 'generate_lead',
@@ -1849,14 +1801,17 @@ if (form){
   });
 }
 
-// === Tracking clic téléphone (toutes les balises tel:) ===
+// === Clic téléphone : signal envoyé à GTM, sans code de conversion en direct ===
 document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
   a.addEventListener('click', function(){
-    if (typeof gtag === 'function') {
-      gtag('event', 'conversion', { 'send_to': 'AW-10926039903/PHONE_LABEL' });
-      gtag('event', 'phone_call', { 'value': 1.0, 'currency': 'EUR' });
-    }
     if (typeof fbq === 'function') { fbq('track', 'Contact'); }
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'phone_call',
+      phone_number: a.getAttribute('href').replace('tel:', ''),
+      value: 1.0,
+      currency: 'EUR'
+    });
   });
 });
 
@@ -2033,130 +1988,20 @@ if (mb){
       var y = devis.getBoundingClientRect().top + window.pageYOffset - 12;
       window.scrollTo({ top:y, behavior:'smooth' });
     }
-    if(typeof gtag === 'function'){
-      gtag('event', 'cta_devis_flottant', { 'event_category':'engagement', 'event_label':'cta_flottant_mobile' });
-    }
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'cta_devis_flottant',
+      event_category: 'engagement',
+      event_label: 'cta_flottant_mobile'
+    });
   });
 })();
 </script>
 
-</body>
-<script>
-/* ============================================================
-   CONSENT RGPD — gestion bandeau + Consent Mode v2 (Google) +
-   chargement conditionnel de gtag.js et du Meta Pixel.
-   Stockage local : localStorage.berthaux_consent
-   { necessary:true, analytics:bool, marketing:bool, ts:Date.now() }
-   ============================================================ */
-(function(){
-  var KEY = 'berthaux_consent';
-  var modal = document.getElementById('consentModal');
-  var cats  = document.getElementById('consentCats');
-  var reopen = document.getElementById('consentReopen');
-  var btnAccept = document.getElementById('cBtnAccept');
-  var btnReject = document.getElementById('cBtnReject');
-  var btnCustomize = document.getElementById('cBtnCustomize');
-  var btnSave = document.getElementById('cBtnSave');
 
-  var GA_ID = 'AW-10926039903'; // Google Ads — Berthaux Compagnon
-  var FB_ID = 'FB_PIXEL_ID';    // ← remplacer par votre ID Meta Pixel quand prêt
 
-  function read(){
-    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); }
-    catch(e) { return null; }
-  }
-  function save(c){
-    c.ts = Date.now();
-    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch(e){}
-  }
-  function show(){ modal.classList.add('show'); }
-  function hide(){ modal.classList.remove('show'); document.body.style.overflow=''; reopen.classList.add('ready'); }
-
-  function loadGtag(){
-    if (window.__gtagLoaded) return;
-    if (GA_ID.indexOf('XXXX') !== -1) return;   // pas configuré
-    window.__gtagLoaded = true;
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-    document.head.appendChild(s);
-    gtag('config', GA_ID, { 'anonymize_ip': true });
-  }
-  function loadMetaPixel(){
-    if (window.__fbLoaded || FB_ID.indexOf('PIXEL') !== -1) return;
-    window.__fbLoaded = true;
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', FB_ID);
-    fbq('track', 'PageView');
-  }
-  function applyConsent(c){
-    gtag('consent', 'update', {
-      'ad_storage':         c.marketing ? 'granted' : 'denied',
-      'ad_user_data':       c.marketing ? 'granted' : 'denied',
-      'ad_personalization': c.marketing ? 'granted' : 'denied',
-      'analytics_storage':  c.analytics ? 'granted' : 'denied'
-    });
-    if (c.analytics || c.marketing) loadGtag();
-    if (c.marketing) loadMetaPixel();
-  }
-  function setToggles(c){
-    cats.querySelectorAll('.tgl[data-cat]').forEach(function(t){
-      t.setAttribute('aria-pressed', !!c[t.dataset.cat]);
-    });
-  }
-
-  // bind toggles
-  cats.querySelectorAll('.tgl[data-cat]').forEach(function(t){
-    t.addEventListener('click', function(){
-      if (t.getAttribute('aria-disabled') === 'true') return;
-      t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') !== 'true');
-    });
-  });
-
-  btnAccept.addEventListener('click', function(){
-    var c = { necessary:true, analytics:true, marketing:true };
-    save(c); applyConsent(c); hide();
-  });
-  btnReject.addEventListener('click', function(){
-    var c = { necessary:true, analytics:false, marketing:false };
-    save(c); applyConsent(c); hide();
-  });
-  btnCustomize.addEventListener('click', function(){
-    cats.classList.add('show');
-    btnCustomize.style.display = 'none';
-    btnSave.style.display = 'inline-flex';
-  });
-  btnSave.addEventListener('click', function(){
-    var c = {
-      necessary: true,
-      analytics: cats.querySelector('.tgl[data-cat="analytics"]').getAttribute('aria-pressed') === 'true',
-      marketing: cats.querySelector('.tgl[data-cat="marketing"]').getAttribute('aria-pressed') === 'true'
-    };
-    save(c); applyConsent(c); hide();
-  });
-  reopen.addEventListener('click', function(){
-    var c = read() || { necessary:true, analytics:false, marketing:false };
-    setToggles(c);
-    cats.classList.add('show');
-    btnCustomize.style.display = 'none';
-    btnSave.style.display = 'inline-flex';
-    show();
-  });
-
-  // lien "Gérer mes cookies" dans le footer
-  var fc = document.getElementById('footerCookies');
-  if (fc) fc.addEventListener('click', function(){ reopen.click(); });
-
-  // décision initiale
-  var existing = read();
-  if (existing) {
-    applyConsent(existing);
-    reopen.classList.add('ready');
-  } else {
-    show();
-  }
-})();
-</script>
+<!-- Bandeau cookies, partagé par toutes les pages du site -->
+<script src="/assets/cookies.js" defer></script>
 
 <!-- Adaptation du texte selon l'annonce Google Ads (paramètres ?kw= et ?ville=) -->
 <script src="/dtr-berthaux.js" defer></script>

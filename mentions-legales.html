@@ -1,6 +1,33 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<!-- ===== Consentement RGPD — mode Consentement de Google (Consent Mode v2) =====
+     CE BLOC DOIT RESTER AVANT GOOGLE TAG MANAGER. Sinon GTM démarre sans
+     connaître le choix du visiteur, et les balises publicitaires peuvent partir
+     avant son accord. Tout est refusé par défaut ; si le visiteur a déjà
+     répondu, son choix mémorisé est repris immédiatement.
+     Le bandeau lui-même (affichage + boutons) est dans /assets/cookies.js. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+(function(){
+  var c = null;
+  try { c = JSON.parse(localStorage.getItem('berthaux_consent') || 'null'); } catch(e){}
+  var pub = (c && c.marketing) ? 'granted' : 'denied';
+  var mes = (c && c.analytics) ? 'granted' : 'denied';
+  gtag('consent', 'default', {
+    'ad_storage':         pub,
+    'ad_user_data':       pub,
+    'ad_personalization': pub,
+    'analytics_storage':  mes,
+    'functionality_storage': 'granted',
+    'security_storage':      'granted',
+    'wait_for_update': 500
+  });
+})();
+gtag('js', new Date());
+</script>
+
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -143,7 +170,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="grid">
       <div>
         <div class="brand-foot">
-          <img src="photos/logo-berthaux.png" alt="Berthaux Compagnon" decoding="async" />
+          <img src="photos/logo-berthaux.png" alt="Berthaux Compagnon" width="56" height="56" loading="lazy" decoding="async" />
           <span class="name">Berthaux Compagnon</span>
         </div>
         <p class="blurb">Artisans couvreurs de père en fils. Couverture, charpente, zinguerie sur l'Essonne, le 92 et le 94. Décennale, RC Pro, 4,9 / 5 sur 80 avis Google.</p>
@@ -185,5 +212,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </footer>
 
+<!-- Bandeau cookies, partagé par toutes les pages du site -->
+<script src="/assets/cookies.js" defer></script>
 </body>
 </html>
