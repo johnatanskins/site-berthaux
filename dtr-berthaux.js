@@ -204,6 +204,6 @@
   ecrire('ville', villeTrouvee ? villeTrouvee[0] : null);
 
   /* ---------- 10. Titre de l'onglet ---------- */
-  var titre = (serviceTrouve || 'Couvreur') + (texteLieu ? ' ' + texteLieu : '') + ' — Berthaux Compagnon';
+  var titre = (serviceTrouve || 'Couvreur') + (texteLieu ? ' ' + texteLieu : '') + ' — Les Compagnons Berthaux';
   document.title = titre;
 })();

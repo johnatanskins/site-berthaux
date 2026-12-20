@@ -1,5 +1,5 @@
 /* =============================================================
-   BERTHAUX COMPAGNON — Bandeau cookies, partagé par TOUTES les pages
+   LES COMPAGNONS BERTHAUX — Bandeau cookies, partagé par TOUTES les pages
    -------------------------------------------------------------
    Ce fichier écrit le bandeau dans la page et gère les boutons.
    Les styles sont dans assets/site.css (et, pour la page d'accueil
@@ -95,7 +95,7 @@
             '<button type="button" class="link" id="cBtnSave" style="display:none;color:var(--navy);font-weight:700">Enregistrer mes préférences</button>' +
           '</div>' +
         '</div>' +
-        '<div class="foot-links">Responsable : Berthaux Compagnon · <a href="/politique-confidentialite.html">Politique de confidentialité</a> · <a href="/mentions-legales.html">Mentions légales</a></div>' +
+        '<div class="foot-links">Responsable : Les Compagnons Berthaux · <a href="/politique-confidentialite.html">Politique de confidentialité</a> · <a href="/mentions-legales.html">Mentions légales</a></div>' +
       '</div>' +
     '</div>' +
     '<button type="button" class="consent-reopen" id="consentReopen" aria-label="Gérer mes préférences cookies" title="Gérer mes cookies">' +

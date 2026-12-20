@@ -1,5 +1,5 @@
 /* =============================================================
-   BERTHAUX COMPAGNON — Script commun aux pages de destination
+   LES COMPAGNONS BERTHAUX — Script commun aux pages de destination
    (urgence-fuite-toiture.html, renovation-toiture-charpente.html)
 
    Reprend À L'IDENTIQUE le comportement de la page d'accueil :

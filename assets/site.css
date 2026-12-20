@@ -1,5 +1,5 @@
 /* =============================================================
-   BERTHAUX COMPAGNON — Feuille de styles partagée
+   LES COMPAGNONS BERTHAUX — Feuille de styles partagée
    Tokens + chrome (topbar / header / footer / urgency / final)
    + typographies utilitaires communes à toutes les pages.
    ============================================================= */
@@ -384,3 +384,11 @@ p{margin:0}
   .consent-card{border-radius:20px 20px 0 0;max-width:100%}
   .consent-card .actions{grid-template-columns:1fr}
 }
+
+
+/* Liens réseaux et fiche Google au pied de page. Icônes en SVG intégré :
+   aucune requête réseau, aucun impact sur la vitesse de chargement. */
+.footer .socials{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.footer .socials a{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#cfd6ea;transition:background .15s,color .15s,border-color .15s}
+.footer .socials a:hover{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.32)}
+.footer .socials svg{width:18px;height:18px;display:block}

@@ -38,11 +38,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Couvreur Essonne 91 — Berthaux Compagnon · Devis gratuit · ☎ 06 22 22 96 48</title>
-<meta name="description" content="Berthaux Compagnon, artisan couvreur de père en fils en Essonne (91), Hauts-de-Seine (92) et Val-de-Marne (94). Couverture, charpente, zinguerie. Devis gratuit sous 24h. Urgence fuite. Décennale & RC Pro. ☎ 06 22 22 96 48." />
+<title>Couvreur Essonne 91 — Les Compagnons Berthaux · Devis gratuit · ☎ 06 22 22 96 48</title>
+<meta name="description" content="Les Compagnons Berthaux, artisan couvreur de père en fils en Essonne (91), Hauts-de-Seine (92) et Val-de-Marne (94). Couverture, charpente, zinguerie. Devis gratuit sous 24h. Urgence fuite. Décennale & RC Pro. ☎ 06 22 22 96 48." />
 <link rel="canonical" href="https://lescompagnonsberthaux.com/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Couvreur Essonne 91 — Berthaux Compagnon · Devis gratuit" />
+<meta property="og:title" content="Couvreur Essonne 91 — Les Compagnons Berthaux · Devis gratuit" />
 <meta property="og:description" content="Artisan couvreur de père en fils. Devis gratuit sous 24h, urgence fuite, garantie décennale. ☎ 06 22 22 96 48." />
 <meta property="og:url" content="https://lescompagnonsberthaux.com/" />
 <meta property="og:locale" content="fr_FR" />
@@ -66,11 +66,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 {
   "@context": "https://schema.org",
   "@type": "RoofingContractor",
-  "name": "Berthaux Compagnon",
-  "alternateName": "Les Compagnons Berthaux",
+  "name": "Les Compagnons Berthaux",
+  "alternateName": "Berthaux Compagnon",
   "image": "https://lescompagnonsberthaux.com/og.jpg",
   "url": "https://lescompagnonsberthaux.com/",
   "telephone": "+33622229648",
+  "sameAs": ["https://share.google/ReVNWlbTpqP1iZWsN", "https://www.instagram.com/lescompagnonsberthaux_91/", "https://www.tiktok.com/@berthauxcompagnon91", "https://x.com/BerthauxCharles"],
   "email": "charles@lescompagnonsberthaux.com",
   "priceRange": "€€",
   "address": {
@@ -103,7 +104,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "@type": "Review",
       "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
       "author": { "@type": "Person", "name": "Benjamin Rochette" },
-      "reviewBody": "Très satisfait de l'intervention de Berthaux Compagnon pour la rénovation de ma toiture à Saulx-les-Chartreux. Équipe professionnelle, ponctuelle et travail de qualité. Chantier propre et bien organisé."
+      "reviewBody": "Très satisfait de l'intervention de Les Compagnons Berthaux pour la rénovation de ma toiture à Saulx-les-Chartreux. Équipe professionnelle, ponctuelle et travail de qualité. Chantier propre et bien organisé."
     },
     {
       "@type": "Review",
@@ -277,6 +278,26 @@ p{margin:0}
 .nav a:hover{background:var(--bg);color:var(--navy)}
 .header .cta{margin-left:8px}
 .menu-btn{display:none}
+
+/* Nom de marque long (« Les Compagnons Berthaux ») : on empêche la coupure du
+   nom et du sous-titre, et on resserre le menu aux largeurs intermédiaires.
+   Sans ça l''en-tête passe de 81 px à 116 px entre 900 et 1240 px, avec le nom
+   coupé en deux lignes. Mêmes règles que assets/site.css, que cette page
+   n''utilise pas : tout son CSS est en ligne. */
+.brand .name{white-space:nowrap}
+.brand .tag{white-space:nowrap}
+.nav a{white-space:nowrap}
+@media (max-width:1240px){
+  .header .row{gap:14px}
+  .nav{gap:2px}
+  .nav a{padding:9px 10px;font-size:13.5px}
+  .header .cta{margin-left:4px;padding:11px 14px;font-size:14px}
+}
+@media (max-width:1060px){
+  .nav a{padding:8px 7px;font-size:13px}
+  .brand .tag{font-size:9.5px;letter-spacing:.1em}
+  .header .cta{padding:10px 12px;font-size:13.5px}
+}
 
 /* ------- Hero ------- */
 .hero{
@@ -947,6 +968,13 @@ p{margin:0}
   .cta-devis-float{display:inline-flex}
   body{padding-bottom:88px}          /* évite que le bouton masque le footer en permanence */
 }
+
+/* Liens réseaux et fiche Google au pied de page. Icônes en SVG intégré :
+   aucune requête réseau, aucun impact sur la vitesse de chargement. */
+.footer .socials{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.footer .socials a{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#cfd6ea;transition:background .15s,color .15s,border-color .15s}
+.footer .socials a:hover{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.32)}
+.footer .socials svg{width:18px;height:18px;display:block}
 </style>
 </head>
 <body>
@@ -975,10 +1003,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ======= HEADER ======= -->
 <header class="header">
   <div class="container row">
-    <a href="#" class="brand" aria-label="Berthaux Compagnon — accueil">
-      <img class="logo-img" src="photos/logo-berthaux.png" alt="Logo Berthaux Compagnon — couvreur Essonne" width="52" height="52" decoding="async" />
+    <a href="#" class="brand" aria-label="Les Compagnons Berthaux — accueil">
+      <img class="logo-img" src="photos/logo-berthaux.png" alt="Logo Les Compagnons Berthaux — couvreur Essonne" width="52" height="52" decoding="async" />
       <span>
-        <span class="name">Berthaux Compagnon</span>
+        <span class="name">Les Compagnons Berthaux</span>
         <div class="tag">Couverture · Charpente · Zinguerie</div>
       </span>
     </a>
@@ -1205,7 +1233,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </button>
       <div class="gallery" id="gallery">
         <a class="tile" href="#devis"><picture><source type="image/webp" srcset="photos/drone-villa-renovation.webp" /><picture><source type="image/webp" srcset="photos/drone-villa-renovation.webp" /><img src="photos/drone-villa-renovation.jpg" alt="Vue drone d'une rénovation de toiture en tuiles sur villa" width="800" height="450" loading="lazy" decoding="async" /></picture></picture><div class="overlay"><div class="meta"><span class="cat">Vue drone · Chantier en cours</span><h3>Rénovation toiture villa</h3><span class="where">Antony (92)</span></div></div></a>
-        <a class="tile" href="#devis"><picture><source type="image/webp" srcset="photos/drone-banderole-berthaux.webp" /><img src="photos/drone-banderole-berthaux.jpg" alt="Vue drone d'un pavillon en cours de rénovation avec banderole Berthaux Compagnon" width="800" height="450" loading="lazy" decoding="async" /></picture><div class="overlay"><div class="meta"><span class="cat">Vue drone · Réfection complète</span><h3>Pavillon liteaux + tuiles</h3><span class="where">Saulx-les-Chartreux (91)</span></div></div></a>
+        <a class="tile" href="#devis"><picture><source type="image/webp" srcset="photos/drone-banderole-berthaux.webp" /><img src="photos/drone-banderole-berthaux.jpg" alt="Vue drone d'un pavillon en cours de rénovation avec banderole Les Compagnons Berthaux" width="800" height="450" loading="lazy" decoding="async" /></picture><div class="overlay"><div class="meta"><span class="cat">Vue drone · Réfection complète</span><h3>Pavillon liteaux + tuiles</h3><span class="where">Saulx-les-Chartreux (91)</span></div></div></a>
         <a class="tile" href="#devis"><picture><source type="image/webp" srcset="photos/drone-toiture-tuiles-finie.webp" /><img src="photos/drone-toiture-tuiles-finie.jpg" alt="Vue drone d'une toiture pavillonnaire neuve en tuiles rouges" width="800" height="450" loading="lazy" decoding="async" /></picture><div class="overlay"><div class="meta"><span class="cat">Vue drone · Chantier livré</span><h3>Toiture pavillon neuve</h3><span class="where">Massy (91)</span></div></div></a>
         <div class="tile tile-cta">
           <div class="cta-inner">
@@ -1216,7 +1244,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <a class="tile" href="#devis"><picture><source type="image/webp" srcset="photos/drone-pavillon-liteaux-tuiles.webp" /><img src="photos/drone-pavillon-liteaux-tuiles.jpg" alt="Vue drone d'un pavillon avec liteaux posés et tuiles en attente de pose" width="800" height="450" loading="lazy" decoding="async" /></picture><div class="overlay"><div class="meta"><span class="cat">Vue drone · Préparation</span><h3>Liteaunage &amp; approvisionnement</h3><span class="where">Vincennes (94)</span></div></div></a>
         <a class="tile" href="#devis"><picture><source type="image/webp" srcset="photos/drone-toiture-ecran-pose.webp" /><img src="photos/drone-toiture-ecran-pose.jpg" alt="Vue drone d'un chantier en cours avec écran sous-toiture posé" width="800" height="450" loading="lazy" decoding="async" /></picture><div class="overlay"><div class="meta"><span class="cat">Vue drone · Écran sous-toiture</span><h3>Réfection complète</h3><span class="where">Sceaux (92)</span></div></div></a>
-        <a class="tile" href="#devis"><picture><source type="image/webp" srcset="photos/drone-bache-koramic.webp" /><img src="photos/drone-bache-koramic.jpg" alt="Toiture bâchée et écran sous-toiture Koramic, banderole Berthaux Compagnon" width="800" height="450" loading="lazy" decoding="async" /></picture><div class="overlay"><div class="meta"><span class="cat">Écran sous-toiture · Koramic</span><h3>Réfection complète pavillon</h3><span class="where">Saulx-les-Chartreux (91)</span></div></div></a>
+        <a class="tile" href="#devis"><picture><source type="image/webp" srcset="photos/drone-bache-koramic.webp" /><img src="photos/drone-bache-koramic.jpg" alt="Toiture bâchée et écran sous-toiture Koramic, banderole Les Compagnons Berthaux" width="800" height="450" loading="lazy" decoding="async" /></picture><div class="overlay"><div class="meta"><span class="cat">Écran sous-toiture · Koramic</span><h3>Réfection complète pavillon</h3><span class="where">Saulx-les-Chartreux (91)</span></div></div></a>
         <a class="tile" href="#devis"><picture><source type="image/webp" srcset="photos/drone-pavillon-tuile.webp" /><img src="photos/drone-pavillon-tuile.jpg" alt="Compagnons couvreurs au travail sur toiture pavillonnaire en tuile, vue drone" width="800" height="450" loading="lazy" decoding="async" /></picture><div class="overlay"><div class="meta"><span class="cat">Vue drone · Équipe au travail</span><h3>Démoussage &amp; finitions tuile</h3><span class="where">Longjumeau (91)</span></div></div></a>
         <div class="tile tile-cta">
           <div class="cta-inner">
@@ -1372,7 +1400,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
          Pour activer les vrais avis Google en direct :
          1. Créer un compte gratuit sur https://elfsight.com
          2. Ajouter le widget « Google Reviews »
-         3. Le connecter à votre fiche Google « Berthaux Compagnon »
+         3. Le connecter à votre fiche Google « Les Compagnons Berthaux »
          4. Remplacer ci-dessous APP_ID par l'identifiant fourni
             (format : xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)
          Tant que l'APP_ID n'est pas renseigné, les 3 avis statiques
@@ -1392,7 +1420,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="reviews" id="reviews-fallback">
       <article class="review">
         <div class="stars">★★★★★</div>
-        <p>« Très satisfait de l'intervention de Berthaux Compagnon pour la rénovation de ma toiture à Saulx-les-Chartreux. Équipe professionnelle, ponctuelle et travail de qualité. Les conseils donnés sur la couverture, la charpente et l'étanchéité ont été très utiles. Le chantier était propre et bien organisé. »</p>
+        <p>« Très satisfait de l'intervention de Les Compagnons Berthaux pour la rénovation de ma toiture à Saulx-les-Chartreux. Équipe professionnelle, ponctuelle et travail de qualité. Les conseils donnés sur la couverture, la charpente et l'étanchéité ont été très utiles. Le chantier était propre et bien organisé. »</p>
         <div class="who">
           <div class="av a">BR</div>
           <div><b>Benjamin Rochette</b><div class="loc">Saulx-les-Chartreux · via Google</div></div>
@@ -1514,7 +1542,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                vérification à charles@lescompagnonsberthaux.com — il faut cliquer
                le lien pour activer la réception. Ensuite, chaque devis arrive en
                clair dans la boîte mail. Voir https://formsubmit.co -->
-          <input type="hidden" name="_subject" value="Nouveau devis — site Berthaux Compagnon" />
+          <input type="hidden" name="_subject" value="Nouveau devis — site Les Compagnons Berthaux" />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_next" value="https://lescompagnonsberthaux.com/merci.html" />
@@ -1603,10 +1631,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="grid">
       <div>
         <div class="brand-foot">
-          <img src="photos/logo-berthaux.png" alt="Berthaux Compagnon" width="56" height="56" style="width:56px;height:56px;object-fit:contain;background:#fff;border-radius:12px;padding:6px;flex-shrink:0" decoding="async" />
-          <span class="name">Berthaux Compagnon</span>
+          <img src="photos/logo-berthaux.png" alt="Les Compagnons Berthaux" width="56" height="56" style="width:56px;height:56px;object-fit:contain;background:#fff;border-radius:12px;padding:6px;flex-shrink:0" decoding="async" />
+          <span class="name">Les Compagnons Berthaux</span>
         </div>
         <p class="blurb">Artisans couvreurs de père en fils. Couverture, charpente, zinguerie sur l'Essonne, le 92 et le 94. Décennale, RC Pro, 4,9 / 5 sur 80 avis Google.</p>
+        <div class="socials">
+          <a href="https://share.google/ReVNWlbTpqP1iZWsN" target="_blank" rel="noopener" aria-label="Notre fiche Google et nos avis" title="Avis Google"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 10.2v3.1h4.4c-.2 1.1-1.4 3.3-4.4 3.3a4.6 4.6 0 1 1 0-9.2c1.4 0 2.4.6 3 1.2l2.1-2A7.5 7.5 0 0 0 12 4.5a7.5 7.5 0 1 0 0 15c4.3 0 7.2-3 7.2-7.3 0-.5 0-.9-.1-1.3H12z" fill="currentColor"/></svg></a>
+          <a href="https://www.instagram.com/lescompagnonsberthaux_91/" target="_blank" rel="noopener" aria-label="Notre compte Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.9" cy="7.1" r="1.15" fill="currentColor"/></svg></a>
+          <a href="https://www.tiktok.com/@berthauxcompagnon91" target="_blank" rel="noopener" aria-label="Notre compte TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.5 5.9a4.3 4.3 0 0 1-1.05-2.75V2.8h-3.2v12.33a2.47 2.47 0 1 1-1.76-2.37V9.5a5.68 5.68 0 1 0 4.96 5.63V8.92a7.3 7.3 0 0 0 4.25 1.36V7.09A4.28 4.28 0 0 1 16.5 5.9z" fill="currentColor"/></svg></a>
+          <a href="https://x.com/BerthauxCharles" target="_blank" rel="noopener" aria-label="Notre compte X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.53 3h2.94l-6.42 7.34L21.6 21h-5.9l-4.63-6.05L5.78 21H2.84l6.87-7.85L2.4 3h6.05l4.19 5.54zm-1.03 16.24h1.63L7.6 4.68H5.85z" fill="currentColor"/></svg></a>
+        </div>
       </div>
       <div>
         <h4>Services</h4>
@@ -1642,7 +1676,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
     <div class="legal">
-      <span>© 2026 Berthaux Compagnon · SIRET 802 099 440 00017</span>
+      <span>© 2026 Les Compagnons Berthaux · SIRET 802 099 440 00017</span>
       <span><a href="mentions-legales.html" style="color:#cfd6ea">Mentions légales</a> · <a href="politique-confidentialite.html" style="color:#cfd6ea">Confidentialité</a> · <button type="button" id="footerCookies" style="background:none;border:0;color:#cfd6ea;font:inherit;cursor:pointer;text-decoration:underline;padding:0">Gérer mes cookies</button></span>
       <span>Garantie décennale · RC Pro · TVA intracommunautaire</span>
     </div>
